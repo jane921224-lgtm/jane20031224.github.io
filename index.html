@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>護理人員下背痛職業風險與每日監測系統</title>
+
+<style>
+
+body{
+    font-family:"Microsoft JhengHei",sans-serif;
+    background:#f4f7fb;
+    margin:0;
+    padding:0;
+    color:#333;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+}
+
+.header{
+    background:linear-gradient(135deg,#4e73df,#1cc88a);
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.header h1{
+    margin:0;
+    font-size:32px;
+}
+
+.header p{
+    margin-top:10px;
+    line-height:1.8;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    color:#4e73df;
+    border-left:6px solid #1cc88a;
+    padding-left:12px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-bottom:8px;
+}
+
+input[type=text],
+input[type=number],
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+    font-size:15px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+.radio-group,
+.checkbox-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:10px;
+}
+
+.radio-group label,
+.checkbox-group label{
+    background:#eef3ff;
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:normal;
+}
+
+.submit-btn{
+    width:100%;
+    background:linear-gradient(135deg,#36b9cc,#1cc88a);
+    color:white;
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+
+.risk-box{
+    background:#fff7e6;
+    border-left:6px solid #f6c23e;
+    padding:18px;
+    border-radius:12px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.footer-note{
+    text-align:center;
+    color:#666;
+    margin-top:20px;
+    font-size:14px;
+}
+
+.video-card{
+    position:relative;
+    cursor:pointer;
+    overflow:hidden;
+    border-radius:18px;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+.video-card:hover{
+    transform:scale(1.01);
+}
+
+.video-card img{
+    width:100%;
+    display:block;
+    border-radius:18px;
+}
+
+.play-button{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(0,0,0,0.6);
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.play-button::before{
+    content:'▶';
+    color:white;
+    font-size:42px;
+    margin-left:6px;
+}
+
+.video-text{
+    margin-top:15px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    color:#4e73df;
+}
+
+@media(max-width:768px){
+
+    .radio-group,
+    .checkbox-group{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>護理人員下背痛職業風險與每日監測系統</h1>
+
+        <p>
+            透過每日工作姿勢、搬運負荷與疼痛評估，
+            協助護理人員提早辨識下背痛風險。
+        </p>
+    </div>
+
+    <!-- 第一部分 -->
+    <div class="card">
+
+        <h2>第一部分：個人基本資料與長期背景</h2>
+
+        <div class="form-group">
+            <label>性別</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="gender"> 男</label>
+                <label><input type="radio" name="gender"> 女</label>
+                <label><input type="radio" name="gender"> 其他</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>年齡</label>
+            <input type="number">
+        </div>
+
+        <div class="form-group">
+            <label>身高(cm)</label>
+            <input type="number">
+        </div>
+
+        <div class="form-group">
+            <label>體重(kg)</label>
+            <input type="number">
+        </div>
+
+        <div class="form-group">
+            <label>護理年資</label>
+            <input type="number">
+        </div>
+
+        <div class="form-group">
+            <label>每週運動次數</label>
+
+            <select>
+                <option>請選擇</option>
+                <option>0次</option>
+                <option>1-2次</option>
+                <option>3-4次</option>
+                <option>5次以上</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>是否曾有下背痛經驗？</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="history"> 是</label>
+                <label><input type="radio" name="history"> 否</label>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 第二部分 -->
+    <div class="card">
+
+        <h2>第二部分：上班姿勢與彎腰頻率細部評估</h2>
+
+        <div class="form-group">
+            <label>平均每班站立時間</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="stand"> 4小時以下</label>
+                <label><input type="radio" name="stand"> 4-8小時</label>
+                <label><input type="radio" name="stand"> 8小時以上</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>平均每班坐姿時間</label>
+
+            <select>
+                <option>請選擇</option>
+                <option>1小時以下</option>
+                <option>1-3小時</option>
+                <option>3小時以上</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>是否超過60%時間處於彎腰或扭轉姿勢？</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="bend"> 是</label>
+                <label><input type="radio" name="bend"> 否</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>每班平均手動移動病人次數</label>
+
+            <input type="number" id="movePatient">
+        </div>
+
+        <div class="form-group">
+            <label>您是否自覺經常使用不當姿勢？</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="badpose"> 經常</label>
+                <label><input type="radio" name="badpose"> 偶爾</label>
+                <label><input type="radio" name="badpose"> 從不</label>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 第三部分 -->
+    <div class="card">
+
+        <h2>第三部分：當日上班狀況與即時症狀記錄</h2>
+
+        <div class="form-group">
+            <label>今日協助病人翻身次數</label>
+
+            <input type="number" id="turnTimes">
+        </div>
+
+        <div class="form-group">
+            <label>今日是否執行高強度轉位？</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="transfer"> 是</label>
+                <label><input type="radio" name="transfer"> 否</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>今日輔具使用率</label>
+
+            <div class="radio-group">
+                <label><input type="radio" name="tool"> 完全未使用</label>
+                <label><input type="radio" name="tool"> 部分使用</label>
+                <label><input type="radio" name="tool"> 每次皆使用</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>工作壓力程度（1-10分）</label>
+
+            <input type="number" min="1" max="10" id="stress">
+        </div>
+
+        <div class="form-group">
+            <label>疲勞程度（1-10分）</label>
+
+            <input type="number" min="1" max="10" id="fatigue">
+        </div>
+
+        <div class="form-group">
+            <label>當日最痛感VAS（1-10分）</label>
+
+            <input type="number" min="1" max="10" id="pain">
+        </div>
+
+        <div class="form-group">
+            <label>今日背部症狀</label>
+
+            <div class="checkbox-group">
+
+                <label><input type="checkbox"> 緊繃</label>
+
+                <label><input type="checkbox"> 悶痛</label>
+
+                <label><input type="checkbox"> 抽痛</label>
+
+                <label><input type="checkbox"> 刺痛</label>
+
+                <label>
+                    <input type="checkbox" id="radiatingPain">
+                    放射痛
+                </label>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>其他補充說明</label>
+
+            <textarea rows="4"></textarea>
+        </div>
+
+    </div>
+
+    <!-- 提交按鈕 -->
+    <button class="submit-btn" onclick="calculateRisk()">
+        提交今日評估
+    </button>
+
+    <!-- 結果 -->
+    <div class="card" id="resultBox" style="display:none; margin-top:25px;">
+
+        <h2>今日風險評估結果</h2>
+
+        <div id="riskResult"></div>
+
+        <!-- 影片封面區 -->
+        <div id="videoSection" style="display:none;">
+
+            <h3>建議觀看之護理姿勢與腰背保護影片</h3>
+
+            <div class="video-card" onclick="openVideo()">
+
+                <img id="videoThumbnail" src="">
+
+                <div class="play-button"></div>
+
+            </div>
+
+            <div class="video-text">
+                點擊圖片觀看建議影片
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        Nursing Occupational Back Pain Monitoring System
+    </div>
+
+</div>
+
+<script>
+
+let currentVideoUrl = "";
+
+function calculateRisk(){
+
+    event.preventDefault();
+
+    let turnTimes =
+        parseInt(document.getElementById("turnTimes").value) || 0;
+
+    let fatigue =
+        parseInt(document.getElementById("fatigue").value) || 0;
+
+    let pain =
+        parseInt(document.getElementById("pain").value) || 0;
+
+    let stress =
+        parseInt(document.getElementById("stress").value) || 0;
+
+    let hasRadiatingPain =
+        document.getElementById("radiatingPain").checked;
+
+    let riskLevel = "";
+    let riskColor = "";
+    let advice = "";
+    let thumbnail = "";
+    let videoUrl = "";
+
+    // 高風險
+    if(
+        turnTimes > 11 ||
+        pain >= 7 ||
+        fatigue >= 8 ||
+        stress >= 8 ||
+        hasRadiatingPain
+    ){
+
+        riskLevel = "高風險 High Risk";
+
+        riskColor = "#e74a3b";
+
+        advice = `
+            您今日的腰背負荷偏高，
+            已出現較高的職業性下背痛風險。<br><br>
+
+            建議：
+            <ul>
+                <li>增加病人搬運輔具使用</li>
+                <li>避免長時間彎腰工作</li>
+                <li>安排腰背伸展與休息</li>
+                <li>必要時接受復健或職護評估</li>
+            </ul>
+        `;
+
+        thumbnail =
+        "https://img.youtube.com/vi/ssdBUzS8oGo/maxresdefault.jpg";
+
+        videoUrl =
+        "https://youtu.be/ssdBUzS8oGo";
+
+    }
+
+    // 中風險
+    else if(
+        turnTimes >= 6 ||
+        pain >= 4 ||
+        fatigue >= 6 ||
+        stress >= 6
+    ){
+
+        riskLevel = "中風險 Medium Risk";
+
+        riskColor = "#f6c23e";
+
+        advice = `
+            您目前已有中度腰背負荷情形。<br><br>
+
+            建議：
+            <ul>
+                <li>增加核心肌群訓練</li>
+                <li>調整工作姿勢</li>
+                <li>適度增加休息與伸展</li>
+            </ul>
+        `;
+
+        thumbnail =
+        "https://img.youtube.com/vi/nuyJJOsQoH4/maxresdefault.jpg";
+
+        videoUrl =
+        "https://youtu.be/nuyJJOsQoH4";
+
+    }
+
+    // 低風險
+    else{
+
+        riskLevel = "低風險 Low Risk";
+
+        riskColor = "#1cc88a";
+
+        advice = `
+            您目前腰背狀況穩定。<br><br>
+
+            建議持續：
+            <ul>
+                <li>維持正確護理姿勢</li>
+                <li>規律伸展與運動</li>
+                <li>保持良好工作習慣</li>
+            </ul>
+        `;
+
+        thumbnail =
+        "https://img.youtube.com/vi/z9d-IvSZwMI/maxresdefault.jpg";
+
+        videoUrl =
+        "https://youtu.be/z9d-IvSZwMI";
+
+    }
+
+    // 顯示結果
+    document.getElementById("resultBox").style.display = "block";
+
+    document.getElementById("riskResult").innerHTML = `
+
+        <div style="
+            background:${riskColor};
+            color:white;
+            padding:22px;
+            border-radius:16px;
+            text-align:center;
+            font-size:28px;
+            font-weight:bold;
+            margin-bottom:20px;
+        ">
+            ${riskLevel}
+        </div>
+
+        <div class="risk-box">
+            ${advice}
+        </div>
+
+    `;
+
+    // 顯示影片
+    document.getElementById("videoSection").style.display = "block";
+
+    document.getElementById("videoThumbnail").src = thumbnail;
+
+    currentVideoUrl = videoUrl;
+
+}
+
+function openVideo(){
+
+    window.open(currentVideoUrl, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
